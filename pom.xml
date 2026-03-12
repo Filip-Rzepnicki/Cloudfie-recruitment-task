@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Plik pom.xml - konfiguracja projektu Maven.
+    Maven to narzedzie do budowania projektow Java.
+    Ten plik mowi Mavenowi jakie biblioteki (zaleznosci) potrzebujemy
+    i jak zbudowac nasz projekt.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Rodzic - dziedziczymy konfiguracje z Spring Boot Starter Parent -->
+    <!-- Dzieki temu nie musimy podawac wersji kazdej biblioteki osobno -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.4.3</version>
+        <relativePath/>
+    </parent>
+
+    <!-- Informacje o naszym projekcie -->
+    <groupId>com.catalog</groupId>                           <!-- grupa projektu -->
+    <artifactId>product-catalog</artifactId>                  <!-- nazwa artefaktu -->
+    <version>0.0.1-SNAPSHOT</version>                         <!-- wersja (SNAPSHOT = w trakcie rozwoju) -->
+    <name>product-catalog</name>                              <!-- nazwa czytelna -->
+    <description>Product Catalog Management REST API</description>  <!-- opis projektu -->
+
+    <properties>
+        <!-- Ustawiamy wersje Javy na 21 (najnowsza LTS) -->
+        <java.version>21</java.version>
+    </properties>
+
+    <!-- Lista zaleznosci (bibliotek) ktorych uzywamy w projekcie -->
+    <dependencies>
+
+        <!-- Spring Boot Web - dodaje serwer HTTP (Tomcat), obsluge REST, JSON itp. -->
+        <!-- Dzieki temu mozemy tworzyc kontrolery z @RestController -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- Spring Boot Data JPA - dodaje obsluge baz danych przez JPA/Hibernate -->
+        <!-- Dzieki temu mozemy uzywac @Entity, @Repository i automatycznych zapytan -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+
+        <!-- Spring Boot Validation - dodaje walidacje danych wejsciowych -->
+        <!-- Dzieki temu mozemy uzywac @NotBlank, @NotNull, @Valid itp. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <!-- Liquibase - narzedzie do migracji bazy danych -->
+        <!-- Automatycznie tworzy tabele i wstawia dane przy starcie aplikacji -->
+        <dependency>
+            <groupId>org.liquibase</groupId>
+            <artifactId>liquibase-core</artifactId>
+        </dependency>
+
+        <!-- H2 Database - lekka baza danych w pamieci (idealna do testow) -->
+        <!-- scope=runtime oznacza ze jest potrzebna tylko przy uruchomieniu, nie przy kompilacji -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Spring Boot Test - biblioteka do testow (JUnit 5, MockMvc, asercje itp.) -->
+        <!-- scope=test oznacza ze jest potrzebna tylko do testow -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Plugin Spring Boot Maven - pozwala budowac i uruchamiac aplikacje -->
+            <!-- Komendy: mvn spring-boot:run (uruchom), mvn package (zbuduj JAR) -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

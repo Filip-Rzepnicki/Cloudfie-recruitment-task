@@ -1,0 +1,16 @@
+com\catalog\dto\ProducerResponse.class
+com\catalog\CatalogApplication.class
+com\catalog\dto\ProductResponse.class
+com\catalog\service\ProducerService.class
+com\catalog\controller\ProducerController.class
+com\catalog\repository\ProducerRepository.class
+com\catalog\dto\ProductRequest.class
+com\catalog\repository\ProductRepository.class
+com\catalog\service\ProductService.class
+com\catalog\dto\ProducerRequest.class
+com\catalog\entity\Producer.class
+com\catalog\entity\Product.class
+com\catalog\controller\GlobalExceptionHandler.class
+com\catalog\service\ResourceNotFoundException.class
+com\catalog\entity\ProductAttribute.class
+com\catalog\controller\ProductController.class

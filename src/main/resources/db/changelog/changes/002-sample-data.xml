@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Plik migracji 002 - wstawianie przykladowych danych testowych.
+    Dodajemy producentow (Samsung, Apple, Sony), produkty i ich atrybuty.
+    Te dane sa automatycznie ladowane przy starcie aplikacji.
+-->
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- Wstawiamy 3 przykladowych producentow -->
+    <changeSet id="004-sample-producers" author="catalog">
+        <insert tableName="producers">
+            <column name="name" value="Samsung"/>    <!-- ID=1 -->
+        </insert>
+        <insert tableName="producers">
+            <column name="name" value="Apple"/>      <!-- ID=2 -->
+        </insert>
+        <insert tableName="producers">
+            <column name="name" value="Sony"/>       <!-- ID=3 -->
+        </insert>
+    </changeSet>
+
+    <!-- Wstawiamy 4 przykladowe produkty -->
+    <changeSet id="005-sample-products" author="catalog">
+        <!-- Produkt 1: Galaxy S24 od Samsunga -->
+        <insert tableName="products">
+            <column name="name" value="Galaxy S24"/>
+            <column name="producer_id" valueNumeric="1"/>   <!-- Samsung -->
+        </insert>
+        <!-- Produkt 2: OLED TV 55 od Samsunga -->
+        <insert tableName="products">
+            <column name="name" value="OLED TV 55"/>
+            <column name="producer_id" valueNumeric="1"/>   <!-- Samsung -->
+        </insert>
+        <!-- Produkt 3: iPhone 16 od Apple -->
+        <insert tableName="products">
+            <column name="name" value="iPhone 16"/>
+            <column name="producer_id" valueNumeric="2"/>   <!-- Apple -->
+        </insert>
+        <!-- Produkt 4: PlayStation 5 od Sony -->
+        <insert tableName="products">
+            <column name="name" value="PlayStation 5"/>
+            <column name="producer_id" valueNumeric="3"/>   <!-- Sony -->
+        </insert>
+    </changeSet>
+
+    <!-- Wstawiamy atrybuty dla kazdego produktu -->
+    <changeSet id="006-sample-attributes" author="catalog">
+
+        <!-- === Atrybuty Galaxy S24 (produkt ID=1) === -->
+        <insert tableName="product_attributes">
+            <column name="product_id" valueNumeric="1"/>
+            <column name="attribute_name" value="description"/>
+            <column name="attribute_value" value="Samsung flagship smartphone"/>
+        </insert>
+        <insert tableName="product_attributes">
+            <column name="product_id" valueNumeric="1"/>
+            <column name="attribute_name" value="price"/>
+            <column name="attribute_value" value="899.99"/>
+        </insert>
+        <insert tableName="product_attributes">
+            <column name="product_id" valueNumeric="1"/>
+            <column name="attribute_name" value="color"/>
+            <column name="attribute_value" value="Titanium Gray"/>
+        </insert>
+        <insert tableName="product_attributes">
+            <column name="product_id" valueNumeric="1"/>
+            <column name="attribute_name" value="weight"/>
+            <column name="attribute_value" value="167g"/>
+        </insert>
+
+        <!-- === Atrybuty OLED TV 55 (produkt ID=2) === -->
+        <insert tableName="product_attributes">
+            <column name="product_id" valueNumeric="2"/>
+            <column name="attribute_name" value="description"/>
+            <column name="attribute_value" value="55-inch OLED Smart TV"/>
+        </insert>
+        <insert tableName="product_attributes">
+            <column name="product_id" valueNumeric="2"/>
+            <column name="attribute_name" value="price"/>
+            <column name="attribute_value" value="1299.99"/>
+        </insert>
+        <insert tableName="product_attributes">
+            <column name="product_id" valueNumeric="2"/>
+            <column name="attribute_name" value="width"/>
+            <column name="attribute_value" value="122.8cm"/>
+        </insert>
+        <insert tableName="product_attributes">
+            <column name="product_id" valueNumeric="2"/>
+            <column name="attribute_name" value="height"/>
+            <column name="attribute_value" value="70.6cm"/>
+        </insert>
+        <insert tableName="product_attributes">
+            <column name="product_id" valueNumeric="2"/>
+            <column name="attribute_name" value="energy_rating"/>
+            <column name="attribute_value" value="A+"/>
+        </insert>
+
+        <!-- === Atrybuty iPhone 16 (produkt ID=3) === -->
+        <insert tableName="product_attributes">
+            <column name="product_id" valueNumeric="3"/>
+            <column name="attribute_name" value="description"/>
+            <column name="attribute_value" value="Apple smartphone"/>
+        </insert>
+        <insert tableName="product_attributes">
+            <column name="product_id" valueNumeric="3"/>
+            <column name="attribute_name" value="price"/>
+            <column name="attribute_value" value="999.99"/>
+        </insert>
+
+        <!-- === Atrybuty PlayStation 5 (produkt ID=4) === -->
+        <insert tableName="product_attributes">
+            <column name="product_id" valueNumeric="4"/>
+            <column name="attribute_name" value="description"/>
+            <column name="attribute_value" value="Next-gen gaming console"/>
+        </insert>
+        <insert tableName="product_attributes">
+            <column name="product_id" valueNumeric="4"/>
+            <column name="attribute_name" value="price"/>
+            <column name="attribute_value" value="499.99"/>
+        </insert>
+        <insert tableName="product_attributes">
+            <column name="product_id" valueNumeric="4"/>
+            <column name="attribute_name" value="color"/>
+            <column name="attribute_value" value="White"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,16 @@
+C:\Users\troll\Desktop\cloudfile\src\main\java\com\catalog\CatalogApplication.java
+C:\Users\troll\Desktop\cloudfile\src\main\java\com\catalog\controller\GlobalExceptionHandler.java
+C:\Users\troll\Desktop\cloudfile\src\main\java\com\catalog\controller\ProducerController.java
+C:\Users\troll\Desktop\cloudfile\src\main\java\com\catalog\controller\ProductController.java
+C:\Users\troll\Desktop\cloudfile\src\main\java\com\catalog\dto\ProducerRequest.java
+C:\Users\troll\Desktop\cloudfile\src\main\java\com\catalog\dto\ProducerResponse.java
+C:\Users\troll\Desktop\cloudfile\src\main\java\com\catalog\dto\ProductRequest.java
+C:\Users\troll\Desktop\cloudfile\src\main\java\com\catalog\dto\ProductResponse.java
+C:\Users\troll\Desktop\cloudfile\src\main\java\com\catalog\entity\Producer.java
+C:\Users\troll\Desktop\cloudfile\src\main\java\com\catalog\entity\Product.java
+C:\Users\troll\Desktop\cloudfile\src\main\java\com\catalog\entity\ProductAttribute.java
+C:\Users\troll\Desktop\cloudfile\src\main\java\com\catalog\repository\ProducerRepository.java
+C:\Users\troll\Desktop\cloudfile\src\main\java\com\catalog\repository\ProductRepository.java
+C:\Users\troll\Desktop\cloudfile\src\main\java\com\catalog\service\ProducerService.java
+C:\Users\troll\Desktop\cloudfile\src\main\java\com\catalog\service\ProductService.java
+C:\Users\troll\Desktop\cloudfile\src\main\java\com\catalog\service\ResourceNotFoundException.java

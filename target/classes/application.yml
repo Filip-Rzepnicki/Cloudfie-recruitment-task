@@ -1,0 +1,41 @@
+# === KONFIGURACJA SERWERA ===
+# Port na ktorym dziala nasza aplikacja (domyslnie 8080)
+# Aplikacja bedzie dostepna pod adresem http://localhost:8080
+server:
+  port: 8080
+
+spring:
+  # Nazwa naszej aplikacji
+  application:
+    name: product-catalog
+
+  # === KONFIGURACJA BAZY DANYCH ===
+  # Uzywamy bazy H2 - to baza danych w pamieci (idealna do testow i rozwoju)
+  # Dane sa tracone po restarcie aplikacji (bo baza jest w pamieci RAM)
+  datasource:
+    url: jdbc:h2:mem:catalogdb          # adres bazy - "mem" oznacza "w pamieci"
+    driver-class-name: org.h2.Driver     # sterownik bazy danych H2
+    username: sa                          # login do bazy
+    password:                             # haslo (puste - to tylko baza deweloperska)
+
+  # === KONSOLA H2 ===
+  # Konsola webowa do przegladania bazy danych w przegladarce
+  # Dostepna pod adresem: http://localhost:8080/h2-console
+  h2:
+    console:
+      enabled: true                       # wlaczamy konsole
+      path: /h2-console                   # sciezka URL do konsoli
+
+  # === KONFIGURACJA JPA (Hibernate) ===
+  # JPA to warstwa ktora mapuje obiekty Java na tabele w bazie
+  jpa:
+    hibernate:
+      ddl-auto: none                      # "none" = nie generujemy tabel automatycznie (robi to Liquibase)
+    show-sql: false                       # nie wyswietlamy zapytan SQL w logach (mozna zmienic na true do debugowania)
+    open-in-view: false                   # wylaczamy Open Session in View (lepsza wydajnosc)
+
+  # === KONFIGURACJA LIQUIBASE ===
+  # Liquibase to narzedzie do migracji bazy danych
+  # Automatycznie tworzy tabele i wstawia dane testowe przy starcie aplikacji
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Glowny plik konfiguracyjny Liquibase.
+    Liquibase to narzedzie do zarzadzania zmianami w bazie danych (migracje).
+    Ten plik laczy wszystkie pliki ze zmianami w jednym miejscu.
+    Liquibase automatycznie wykonuje te zmiany przy starcie aplikacji.
+-->
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- Plik z tworzeniem tabel (schemat bazy danych) -->
+    <include file="db/changelog/changes/001-initial-schema.xml"/>
+
+    <!-- Plik z przykladowymi danymi testowymi -->
+    <include file="db/changelog/changes/002-sample-data.xml"/>
+
+</databaseChangeLog>

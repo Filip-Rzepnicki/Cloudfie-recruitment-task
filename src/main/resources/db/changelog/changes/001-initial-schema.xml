@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Plik migracji 001 - tworzenie poczatkowego schematu bazy danych.
+    Tworzymy tutaj 3 tabele: producers (producenci), products (produkty)
+    i product_attributes (atrybuty produktow).
+    Liquibase zapamietuje ktore zmiany juz wykonal i nie wykona ich drugi raz.
+-->
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- Zmiana 001: Tworzenie tabeli producentow -->
+    <changeSet id="001-create-producers" author="catalog">
+        <createTable tableName="producers">
+            <!-- ID - klucz glowny, auto-increment (baza sama nadaje kolejne numery) -->
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <!-- Nazwa producenta - unikalna (nie moze sie powtarzac) i wymagana -->
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <!-- Data utworzenia - ustawiana automatycznie na aktualny czas -->
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <!-- Data aktualizacji - ustawiana automatycznie -->
+            <column name="updated_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <!-- Zmiana 002: Tworzenie tabeli produktow -->
+    <changeSet id="002-create-products" author="catalog">
+        <createTable tableName="products">
+            <!-- ID produktu - klucz glowny -->
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <!-- Nazwa produktu - wymagana -->
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <!-- ID producenta - klucz obcy (referencja do tabeli producers) -->
+            <column name="producer_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <!-- Data utworzenia -->
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <!-- Data aktualizacji -->
+            <column name="updated_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- Klucz obcy - laczy kolumne producer_id z tabela producers -->
+        <!-- Dzieki temu baza danych pilnuje ze producer_id musi istniec w tabeli producers -->
+        <addForeignKeyConstraint
+                baseTableName="products"
+                baseColumnNames="producer_id"
+                constraintName="fk_products_producer"
+                referencedTableName="producers"
+                referencedColumnNames="id"/>
+
+        <!-- Indeks na kolumnie producer_id - przyspiesza wyszukiwanie produktow po producencie -->
+        <createIndex tableName="products" indexName="idx_products_producer_id">
+            <column name="producer_id"/>
+        </createIndex>
+    </changeSet>
+
+    <!-- Zmiana 003: Tworzenie tabeli atrybutow produktow -->
+    <changeSet id="003-create-product-attributes" author="catalog">
+        <createTable tableName="product_attributes">
+            <!-- ID atrybutu - klucz glowny -->
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <!-- ID produktu - klucz obcy do tabeli products -->
+            <column name="product_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <!-- Nazwa atrybutu np. "kolor", "cena", "waga" -->
+            <column name="attribute_name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <!-- Wartosc atrybutu np. "czerwony", "99.99", "500g" -->
+            <!-- Dlugosc 4000 znakow zeby pomiescic dlugie opisy -->
+            <column name="attribute_value" type="VARCHAR(4000)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- Klucz obcy - laczy atrybut z produktem -->
+        <!-- onDelete="CASCADE" - usuwanie produktu automatycznie usuwa jego atrybuty -->
+        <addForeignKeyConstraint
+                baseTableName="product_attributes"
+                baseColumnNames="product_id"
+                constraintName="fk_product_attributes_product"
+                referencedTableName="products"
+                referencedColumnNames="id"
+                onDelete="CASCADE"/>
+
+        <!-- Indeks na product_id - przyspiesza wyszukiwanie atrybutow produktu -->
+        <createIndex tableName="product_attributes" indexName="idx_product_attributes_product_id">
+            <column name="product_id"/>
+        </createIndex>
+
+        <!-- Ograniczenie unikalnosci: ten sam produkt nie moze miec dwoch atrybutow o tej samej nazwie -->
+        <addUniqueConstraint
+                tableName="product_attributes"
+                columnNames="product_id, attribute_name"
+                constraintName="uq_product_attribute_name"/>
+    </changeSet>
+
+</databaseChangeLog>
